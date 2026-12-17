@@ -142,6 +142,7 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
 <div class="wrap">
 <nav class="toc" aria-label="Spis treści">
   <ol>
+    <li><a href="#aktualizacja"><span class="k">A</span>Aktualizacja 12/2026</a></li>
     <li><a href="#diagnoza"><span class="k">1</span>Diagnoza z GSC</a></li>
     <li><a href="#problemy"><span class="k">2</span>Co blokuje „online”</a></li>
     <li><a href="#architektura"><span class="k">3</span>Architektura stron</a></li>
@@ -162,9 +163,100 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
   <div class="meta">
     <span>Dane: Google Search Console, 5.07–4.10.2026 (3 mies.)</span>
     <span>Przygotowano: 7.10.2026</span>
+    <span>Aktualizacja: 17.12.2026 (audyt Pozycjonusz + crawl strony)</span>
   </div>
-  <p class="note">Bezpośredni crawl strony był niemożliwy (polityka sieci środowiska blokuje domenę), więc audyt opiera się na eksporcie GSC i na tym, co widać w indeksie Google. Zalecenia on-page oznaczone „do sprawdzenia” warto zweryfikować na żywej stronie lub crawlerem (np. Screaming Frog).</p>
+  <p class="note">Wersja z 7.10 powstała bez dostępu do strony (tylko GSC i indeks Google). W aktualizacji z 17.12 stronę przeskanowano bezpośrednio (30.11, ponownie 17.12) i porównano z audytem Pozycjonusz. Wnioski i zmiany priorytetów są w sekcji „Aktualizacja” poniżej, a sekcje 3, 4, 7, 8 i 9 zostały do nich dopasowane. Sprawdzono też przygotowaną nową wersję strony na pesastro.englishtests.pl (crawl 91 adresów, 17.12).</p>
 </header>
+
+<section id="aktualizacja">
+  <div class="eyebrow">Aktualizacja · 17.12.2026</div>
+  <h2>Co się zmieniło od października i co wnosi audyt Pozycjonusz</h2>
+  <p><b>Najważniejsze:</b> nowa wersja strony (pesastro.englishtests.pl) wdraża większość architektury z tej strategii: hub online, osobne strony angielskiego online dla dorosłych, dzieci i lekcji 1:1, przebudowane Business English i „dla firm”, FAQ na stronach ofertowych oraz przekierowania wszystkich adresów z ruchem w GSC. Przed publikacją trzeba jednak poprawić kilka błędów (niżej), bo inaczej strona straci dane strukturalne, pomiar ruchu i część adresów.</p>
+  <p>Audyt Pozycjonusz (wynik 62/100, raport ważny do 30.12.2026) potwierdza główny kierunek strategii: osobne strony pod intencje, FAQ, treści wspierające i widoczność w AI. Zmienia jeden priorytet: <b>budowa linków musi ruszyć wcześniej</b>. Crawl strony pokazał też kilka problemów, których nie widać było w GSC ani w audycie.</p>
+
+  <h3>Stan wdrożenia: obecna strona i nowa wersja</h3>
+  <p>Obecna strona: crawl 30.11, ponownie 17.12. Nowa wersja: pesastro.englishtests.pl, crawl 17.12.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Zadanie ze strategii</th><th>Obecna strona</th><th>Nowa wersja</th><th>Komentarz</th></tr></thead>
+      <tbody>
+        <tr><td>Przekierowania starych i zdublowanych adresów (lektorzy, szablony, TOEFL, „komunikatyna”, dzieci-new, galerie, przewodnik półkolonii)</td><td><span class="pill good">zrobione</span></td><td><span class="pill good">zrobione</span></td><td>W nowej wersji wszystkie 68 adresów z wyświetleniami w GSC zwraca 200 lub 301</td></tr>
+        <tr><td>301 z /kursy-jezykowe-dla-firm-2/ na stronę dla firm</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td></td></tr>
+        <tr><td>/ankieta-dla-bsh/ poza indeksem</td><td><span class="pill good">zrobione</span></td><td><span class="pill good">zrobione</span></td><td>Produkcja: noindex; nowa wersja: 301 na stronę dla firm</td></tr>
+        <tr><td>Hub /kursy-jezykowe-online-z-lektorem/: H1, opis, FAQ, ceny</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td>Produkcja: brak H1 i opisu. Nowa wersja: „Szkoła językowa online – kursy językowe z lektorem 1:1”, FAQ, od 110 zł, „dowolne miasto”</td></tr>
+        <tr><td>Strony pod intencje online</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td>Nowe: /angielski-online/, /angielski-online-dla-doroslych/, /angielski-online-dla-dzieci/, /angielski-online-lekcje-indywidualne/, /kurs-fce-ielts-online/, /kurs-stanag-online/, /zajecia-jezykowe-online-jak-wygladaja/</td></tr>
+        <tr><td>Business English: tytuł, opis, treść, FAQ</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td>„Angielski biznesowy - kurs Business English online i w Rzeszowie”, sekcja „Kurs online z dowolnego miasta”, ceny, FAQ</td></tr>
+        <tr><td>Strona dla firm pod HR i online</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td>Audyt językowy, raporty frekwencji, grupy firmowe, 1:1 i online, FAQ. Brak ceny „od”</td></tr>
+        <tr><td>Technical English</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td>Rzeszów i online, ceny, FAQ, Aviation English</td></tr>
+        <tr><td>Tytuł bloga</td><td><span class="pill bad">otwarte</span></td><td><span class="pill good">zrobione</span></td><td>„Blog szkoły językowej”</td></tr>
+        <tr><td>Cennik z cenami online</td><td><span class="pill good">zrobione</span></td><td><span class="pill good">zrobione</span></td><td>H1 nadal tylko „Cennik”</td></tr>
+        <tr><td>Tytuł strony głównej z „online”</td><td><span class="pill bad">otwarte</span></td><td><span class="pill bad">otwarte</span></td><td>W obu wersjach „Szkoła językowa Rzeszów | kurs języka angielskiego”</td></tr>
+        <tr><td>/kursy-wakacyjne-online/: opis, FAQ</td><td><span class="pill bad">otwarte</span></td><td><span class="pill bad">otwarte</span></td><td>Brak meta description w obu wersjach; poprawić przed kwietniem</td></tr>
+        <tr><td>/egzamin-toefl/</td><td><span class="pill bad">otwarte</span></td><td><span class="pill bad">otwarte</span></td><td>Bez zmian; 4 obrazy bez alt</td></tr>
+        <tr><td>Schema Course z courseMode: online</td><td><span class="pill warn">częściowo</span></td><td><span class="pill bad">otwarte</span></td><td>Nowa wersja ma tylko FAQPage i BreadcrumbList; patrz lista błędów niżej</td></tr>
+        <tr><td>Cienkie strony</td><td><span class="pill bad">otwarte</span></td><td><span class="pill warn">częściowo</span></td><td>/kursy-jezykowe-z-dofinansowaniem-ue/ (96 słów, 16 kliknięć w GSC), /audyt-jezykowy/ (118), /kursy-jezykowe-dla-mlodziezy/ (180), część profili lektorów (~115)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Audyt Pozycjonusz a strategia</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Ustalenie audytu</th><th>Ocena</th><th>Co z tym robimy</th></tr></thead>
+      <tbody>
+        <tr><td>Widoczność SEO 22/100; „angielski online” (~3 600/mc), „kurs angielskiego”, „szkoła językowa”, „angielski dla dzieci”, „kursy językowe” poza TOP 20</td><td><span class="pill good">zgodne</span></td><td>GSC potwierdza („angielski online” poz. 63). Zostaje kolejność: najpierw długi ogon z GSC, potem „angielski online” jako fraza główna huba</td></tr>
+        <tr><td>Profil linków: DR 22 vs mediana 36, 671 domen linkujących vs 973, lider fluentbe.com (DR 44)</td><td><span class="pill warn">zmienia priorytet</span></td><td>Link building przesunięty na miesiąc 1–2 (sekcje 7 i 8). Liczy się jakość: najmocniejsze obecne „linki” to blogspot, appspot, yandex, similarweb, a liczba domen spada o 23 w 30 dni</td></tr>
+        <tr><td>Konkurenci: fluentbe.com, elingwista.com, talkersi.pl; AI poleca Berlitz, British Council, eTutor</td><td><span class="pill warn">uzupełnia</span></td><td>Dodane do sekcji 7: analiza ich linków i stron online</td></tr>
+        <tr><td>Widoczność w AI 35/100, brak cytowań w AI Overviews; llms.txt i dostęp botów AI w porządku</td><td><span class="pill good">zgodne</span></td><td>Sekcja 6 (FAQ, odpowiedzi wprost) bez zmian</td></tr>
+        <tr><td>Profil Firmy: 5★, 127 opinii, kompletność 100%; brak postów od 27.05, mało atrybutów</td><td><span class="pill good">zgodne</span></td><td>Posty 1–2 razy w miesiącu, w tym o ofercie online; dodać atrybuty</td></tr>
+        <tr><td>Brak tagu Google Ads i pomiaru konwersji</td><td><span class="pill good">zgodne</span></td><td>Pomiar konwersji (formularz, telefon, e-mail) w GA4/GTM jako warunek wstępny, przed kampaniami</td></tr>
+        <tr><td>Brak HSTS, 5 blokujących skryptów, link http:// do store.professionalenglish.com.pl, brak linku „O nas”</td><td><span class="pill good">zgodne</span></td><td>Drobne poprawki techniczne; dodać „O nas” (np. /nasz-zespol-professional-english-school/) w menu</td></tr>
+        <tr><td>„2 URL-e w sitemap, ~10 stron w Google”</td><td><span class="pill bad">błąd raportu</span></td><td>Mapa ma 85 stron i 26 wpisów; GSC pokazuje ponad 100 stron. Raport policzył podmapy jako adresy</td></tr>
+        <tr><td>„Zduplikowane meta tagi” na każdej stronie</td><td><span class="pill bad">przesadzone</span></td><td>To podwójny tag <code>generator</code>; bez wpływu na SEO</td></tr>
+        <tr><td>„Mało tekstu względem kodu” (1 500–4 000 zł na poprawę)</td><td><span class="pill bad">przesadzone</span></td><td>Nie jest czynnikiem rankingowym; nie warto na to wydawać</td></tr>
+        <tr><td>Próbka 11 adresów, w tym 6 profili lektorów</td><td><span class="pill bad">luka raportu</span></td><td>Raport nie sprawdził stron z ofertą online, więc pominął brak H1 i opisu na hubie</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Nowe zadania, których nie było w wersji z października</h3>
+  <ul class="plain">
+    <li><b>Nazwa w Profilu Firmy</b> brzmi „Szkoła Językowa - Professional English School | Nauka Języka Angielskiego | Kursy Językowe Dla Firm | Półkolonie”. Dopisywanie fraz do nazwy łamie zasady Google i grozi zawieszeniem profilu z 127 opiniami. Zmienić na prawdziwą nazwę firmy.</li>
+    <li><b>Post w Profilu Firmy z 27.05.2026</b> zaczyna się od „Mam wszystkie potrzebne informacje. Oto gotowy tekst oferty do Google Moja Firma:”. Ktoś wkleił całą odpowiedź asystenta AI. Poprawić lub usunąć.</li>
+    <li><b>TOEFL</b>: /egzamin-toefl/ opisuje centrum egzaminacyjne ETS, a nie kurs. Tytuł „Kurs TOEFL online” z sekcji 4 stosować tylko, jeśli szkoła prowadzi przygotowanie do egzaminu online. Jeśli nie, zostawić tytuł o centrum egzaminacyjnym, np. „Egzamin TOEFL iBT w Rzeszowie – centrum ETS”.</li>
+    <li><b>Hub online na obecnej stronie</b> (w nowej wersji już poprawiony): dodać H1 („Szkoła językowa online – angielski z lektorem na żywo”) i meta description; to pierwsze zadanie z listy.</li>
+  </ul>
+
+  <h3>Błędy w nowej wersji do poprawy przed wdrożeniem</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Problem w pesastro.englishtests.pl</th><th>Ryzyko</th><th>Działanie</th></tr></thead>
+      <tbody>
+        <tr><td>Brak Google Analytics / Tag Managera na wszystkich stronach</td><td><span class="pill bad">wysokie</span></td><td>Bez tego po wdrożeniu nie da się zmierzyć efektów. Wgrać GA4/GTM i od razu pomiar konwersji (formularz, telefon, e-mail)</td></tr>
+        <tr><td>Strona główna ma tylko schema FAQPage; zniknęły LocalBusiness, AggregateRating, Organization, WebSite, BreadcrumbList z obecnej wersji</td><td><span class="pill bad">wysokie</span></td><td>Przywrócić dane strukturalne (wtyczka SEO lub JSON-LD), dodać Course z <code>courseMode: online</code> na stronach kursów</td></tr>
+        <tr><td>Testy językowe (/test-j-angielski-online/ i inne) przekierowują 302 na inną domenę (pes.englishtests.pl); mapa witryny też</td><td><span class="pill bad">wysokie</span></td><td>Po wdrożeniu testy i mapa witryny muszą działać pod professionalenglish.com.pl, bez przekierowań na adresy testowe</td></tr>
+        <tr><td>Odwołania do test.englishtests.pl i pesastro.englishtests.pl w kodzie, canonicale na pesastro</td><td><span class="pill warn">średnie</span></td><td>Po migracji przeszukać bazę i kod pod kątem „englishtests” i podmienić na domenę produkcyjną</td></tr>
+        <tr><td><code>noindex, nofollow</code> na każdej stronie i <code>Disallow: /</code> w robots.txt</td><td><span class="pill warn">średnie</span></td><td>Poprawne na etapie testów. Przy wdrożeniu usunąć jedno i drugie; to najczęstsza przyczyna znikania strony z Google po migracji</td></tr>
+        <tr><td>„Od 2006 r.” na stronie głównej, „od 2003 roku” w Profilu Firmy</td><td><span class="pill warn">średnie</span></td><td>Ujednolicić; AI i Google źle oceniają sprzeczne dane o firmie</td></tr>
+        <tr><td>Adres /?page_id=2618 linkowany wewnętrznie</td><td><span class="pill good">niskie</span></td><td>Canonical wskazuje stronę główną; podmienić link na właściwy adres</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Lista kontrolna w dniu wdrożenia</h3>
+  <ul class="plain">
+    <li>Usunięte <code>noindex</code> i <code>Disallow: /</code>; canonicale i mapa witryny na professionalenglish.com.pl.</li>
+    <li>GA4/GTM i konwersje działają; w GSC wysłana nowa mapa witryny.</li>
+    <li>Crawl całej strony po wdrożeniu: brak odwołań do englishtests.pl, brak błędów 404 i łańcuchów przekierowań.</li>
+    <li>Ponowne sprawdzenie listy 68 adresów z GSC (200 lub 301) na produkcji.</li>
+    <li>Przez 2–4 tygodnie kontrola raportu Indeksowanie i pozycji fraz „online” w GSC; porównanie z danymi bazowymi z sekcji 9.</li>
+  </ul>
+  <h3>Nowa wersja a architektura ze strategii</h3>
+  <ul class="plain">
+    <li>Oferta online to zajęcia 1:1 lub dla własnej grupy, bez otwartych grup online. Treści to jasno komunikują; strategia nie wymaga zmian.</li>
+    <li>Cztery strony celują w podobne frazy: hub (szkoła językowa online), /angielski-online/ (kurs angielskiego online), /angielski-online-dla-doroslych/ i /angielski-online-lekcje-indywidualne/ (korepetycje online). Podział intencji jest sensowny; po wdrożeniu sprawdzić w GSC, czy na te same zapytania nie pokazują się zamiennie dwie strony.</li>
+    <li>Fraza „angielski online” (~3 600/mc z audytu) ma teraz własny adres /angielski-online/; to realizuje rekomendację z audytu Pozycjonusz.</li>
+  </ul>
+</section>
 
 <section id="diagnoza">
   <div class="eyebrow">1 · Diagnoza</div>
@@ -251,7 +343,7 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
    │    └─ <span class="n">/angielski-dla-sprzedazy-i-marketingu-online/</span>
    ├─ <span class="n">/angielski-online-indywidualnie/</span>     <span class="m">lekcje 1:1 online, angielski indywidualnie online</span>
    ├─ /kursy-wakacyjne-online/           <span class="m">sezon: aktualizacja w kwietniu, stały URL bez roku</span>
-   ├─ /egzamin-toefl/                    <span class="m">+ sekcja „Kurs TOEFL online”</span>
+   ├─ /egzamin-toefl/                    <span class="m">centrum egzaminacyjne ETS; „kurs TOEFL online” tylko przy realnej ofercie</span>
    ├─ /kurs-matura-j-angielski/          <span class="m">+ matura online, próbne matury online</span>
    ├─ /angielski-dla-osmoklasistow/      <span class="m">+ egzamin ósmoklasisty online</span>
    ├─ /angielski-dla-dzieci-10-13-lat/ · /angielski-dla-mlodziezy/   <span class="m">+ sekcja „zajęcia online”</span>
@@ -271,8 +363,8 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
   <div class="serps">
     <div class="serp"><div class="path">professionalenglish.com.pl › kurs-business-english</div><div class="t">Angielski biznesowy online – kurs Business English z lektorem</div><div class="d">Business English na żywo przez MS Teams: spotkania, negocjacje, prezentacje i e-maile. Zajęcia 1:1 i w małych grupach z całej Polski. [Bezpłatna lekcja próbna].</div><div class="len">tytuł 61 zn. · fraza: angielski biznesowy (kurs) online</div><div class="now">Dziś: poz. 16,8, CTR 0,33% przy 16 864 wyśw.</div></div>
     <div class="serp"><div class="path">professionalenglish.com.pl › kursy-jezyka-angielskiego-dla-firm</div><div class="t">Kursy angielskiego dla firm online – szkolenia dla pracowników</div><div class="d">Szkolenia językowe dla zespołów online i stacjonarnie. Audyt językowy, program pod branżę, raporty postępów dla HR, faktura VAT. Zapytaj o ofertę dla firmy.</div><div class="len">tytuł 62 zn. · fraza: kurs angielskiego dla firm online</div><div class="now">Dziś: poz. 8,0, CTR 0,09% przy 8 465 wyśw.</div></div>
-    <div class="serp"><div class="path">professionalenglish.com.pl › kursy-jezykowe-online-z-lektorem</div><div class="t">Szkoła językowa online – kurs angielskiego z lektorem na żywo</div><div class="d">Ucz się angielskiego online z doświadczonym lektorem: dzieci, młodzież, dorośli i firmy. Ponad 20 lat doświadczenia. Sprawdź poziom testem online i zapisz się.</div><div class="len">tytuł 61 zn. · fraza: szkoła językowa online</div><div class="now">Dziś: poz. 11,3, CTR 1,02% przy 4 217 wyśw.</div></div>
-    <div class="serp"><div class="path">professionalenglish.com.pl › egzamin-toefl</div><div class="t">Kurs TOEFL online – przygotowanie do egzaminu z lektorem</div><div class="d">Przygotowanie do TOEFL iBT online: wszystkie części egzaminu, próbne testy i strategie. Zajęcia indywidualne z lektorem, elastyczny grafik. Sprawdź terminy.</div><div class="len">tytuł 56 zn. · fraza: toefl kurs online</div><div class="now">Dziś: <span class="q">toefl kurs online</span> poz. 5,0, 0 kliknięć</div></div>
+    <div class="serp"><div class="path">professionalenglish.com.pl › kursy-jezykowe-online-z-lektorem</div><div class="t">Szkoła językowa online – kurs angielskiego z lektorem na żywo</div><div class="d">Ucz się angielskiego online z doświadczonym lektorem: dzieci, młodzież, dorośli i firmy. Ponad 20 lat doświadczenia. Sprawdź poziom testem online i zapisz się.</div><div class="len">tytuł 61 zn. · fraza: szkoła językowa online</div><div class="now">Dziś: poz. 11,3, CTR 1,02% przy 4 217 wyśw. Crawl 12/2026: strona nie ma H1 ani meta description.</div></div>
+    <div class="serp"><div class="path">professionalenglish.com.pl › egzamin-toefl</div><div class="t">Kurs TOEFL online – przygotowanie do egzaminu z lektorem</div><div class="d">Przygotowanie do TOEFL iBT online: wszystkie części egzaminu, próbne testy i strategie. Zajęcia indywidualne z lektorem, elastyczny grafik. Sprawdź terminy.</div><div class="len">tytuł 56 zn. · fraza: toefl kurs online</div><div class="now">Dziś: <span class="q">toefl kurs online</span> poz. 5,0, 0 kliknięć. Aktualizacja 12/2026: strona opisuje centrum egzaminacyjne ETS; ten tytuł tylko, jeśli szkoła prowadzi kurs przygotowawczy online.</div></div>
     <div class="serp"><div class="path">professionalenglish.com.pl › kurs-technical-english</div><div class="t">Angielski techniczny online – kurs dla inżynierów i przemysłu</div><div class="d">Technical English online dla inżynierów, energetyki, branży naftowej i gazowej. Słownictwo branżowe, dokumentacja, spotkania techniczne. Program pod Twoją firmę.</div><div class="len">tytuł 61 zn. · fraza: angielski techniczny online</div><div class="now">Dziś: poz. 12,4, CTR 1,01%</div></div>
     <div class="serp"><div class="path">professionalenglish.com.pl › cennik-szkola-jezykowa-rzeszow</div><div class="t">Cennik kursów angielskiego – Rzeszów i online</div><div class="d">Aktualne ceny kursów 2026/27: zajęcia stacjonarne w Rzeszowie, kursy online w grupie i indywidualnie, szkolenia dla firm. [Ceny od … zł za lekcję].</div><div class="len">tytuł 45 zn. · fraza: kursy językowe online cena</div><div class="now">Dziś: <span class="q">kursy językowe online cena</span> poz. 30,8</div></div>
   </div>
@@ -372,6 +464,8 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
     <li><b>Katalogi i porównywarki szkół</b> z kategorią „online” (ogólnopolskie katalogi szkół językowych, serwisy szkoleń dla firm, bazy usług rozwojowych, np. BUR, jeśli szkoła tam działa).</li>
     <li><b>Case studies B2B</b>: 2–3 opisy współpracy z firmami (za zgodą), publikowane u siebie i podsyłane do portali HR i branżowych jako artykuł ekspercki.</li>
     <li><b>Partnerstwa</b>: Pearson (strona o Pearson English Connect już ma 4 299 wyświetleń), lokalne uczelnie i izby gospodarcze z linkiem do oferty dla firm.</li>
+    <li><b>Konkurenci do analizy linków</b> (dane Ahrefs z audytu Pozycjonusz): fluentbe.com (DR 44, 1 060 domen), talkersi.pl (DR 36, 781), elingwista.com (DR 26, 973) wobec professionalenglish.com.pl (DR 22, 671). Z ich profili wybrać 20–30 źródeł możliwych do odtworzenia: katalogi branżowe, portale lokalne i edukacyjne, partnerstwa, artykuły eksperckie. Pierwsze 5–10 linków w miesiącu 1–2, potem stały, umiarkowany przyrost.</li>
+    <li><b>Jakość zamiast liczby</b>: obecne najmocniejsze domeny linkujące (blogspot, appspot, yandex, similarweb) to w większości automatyczne wzmianki. Nie kupować pakietów linków.</li>
     <li><b>Digital PR z danymi</b>: krótki raport „Jak Polacy uczą się angielskiego online w 2027” na podstawie ankiety wśród kursantów, który media i blogi HR chętnie cytują.</li>
   </ul>
 </section>
@@ -379,10 +473,13 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
 <section id="plan">
   <div class="eyebrow">8 · Harmonogram</div>
   <h2>Kolejność prac na 6 miesięcy</h2>
+  <p>Jeśli nowa wersja strony (pesastro.englishtests.pl) wejdzie w ciągu najbliższych tygodni, zadania on-page z pierwszych dwóch kolumn są w niej w większości zrobione. Wtedy w tygodniach 1–2 priorytetem są błędy z listy w sekcji „Aktualizacja” i lista kontrolna wdrożenia, a poprawki na obecnej stronie można pominąć.</p>
   <div class="phases">
     <div class="phase"><div class="when">Tydzień 1–2</div><h3>Szybkie efekty</h3><ul>
-      <li>Nowe tytuły i opisy dla 7 stron z sekcji 4</li>
-      <li>301 i noindex z sekcji 5, nowa mapa witryny</li>
+      <li>H1 i meta description na hubie online, opis na /kursy-wakacyjne-online/</li>
+      <li>Nowe tytuły i opisy dla stron z sekcji 4</li>
+      <li>Nazwa i post z 27.05 w Profilu Firmy</li>
+      <li>301 z /kursy-jezykowe-dla-firm-2/, tytuł bloga</li>
       <li>„Kursy online” w menu głównym</li>
       <li>Widok w GSC z filtrem regex (sekcja 9)</li>
     </ul></div>
@@ -391,16 +488,18 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
       <li>Hub online z sekcją „cała Polska”</li>
       <li>Cennik kursów online</li>
       <li>FAQ i schema na tych stronach</li>
+      <li>Pomiar konwersji w GA4/GTM</li>
+      <li>Start link buildingu: analiza linków konkurencji, pierwsze 5–10 linków</li>
     </ul></div>
     <div class="phase"><div class="when">Miesiąc 2–3</div><h3>Nowe strony i sekcje</h3><ul>
       <li>/angielski-online-indywidualnie/</li>
       <li>Strony branżowe, jeśli oferta istnieje</li>
-      <li>Sekcje online: TOEFL, matura, ósmoklasiści, dzieci i młodzież</li>
+      <li>Sekcje online: matura, ósmoklasiści, dzieci i młodzież (TOEFL tylko przy ofercie kursu)</li>
       <li>Test poziomu online jako lead magnet</li>
     </ul></div>
     <div class="phase"><div class="when">Miesiąc 3–6</div><h3>Treści i autorytet</h3><ul>
       <li>2 artykuły miesięcznie z sekcji 6</li>
-      <li>Case studies B2B, katalogi, opinie</li>
+      <li>Stały przyrost linków, case studies B2B, katalogi, opinie</li>
       <li>Grudzień: treści pod styczniowy szczyt „kurs angielskiego online”</li>
       <li>Kwiecień: aktualizacja /kursy-wakacyjne-online/</li>
     </ul></div>
@@ -421,6 +520,9 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
         <tr><td>CTR /kurs-business-english/</td><td class="r">0,33%</td><td class="r">≥ 1,5%</td></tr>
         <tr><td>CTR /kursy-jezyka-angielskiego-dla-firm/</td><td class="r">0,09%</td><td class="r">≥ 2%</td></tr>
         <tr><td>CTR na desktopie (cała witryna)</td><td class="r">0,96%</td><td class="r">≥ 1,8%</td></tr>
+        <tr><td>Nowe jakościowe domeny linkujące</td><td class="r">0</td><td class="r">15–25</td></tr>
+        <tr><td>Domain Rating (Ahrefs)</td><td class="r">22</td><td class="r">26+</td></tr>
+        <tr><td>Widoczność w AI (audyt Pozycjonusz)</td><td class="r">35/100</td><td class="r">cytowania w AI Overviews</td></tr>
         <tr><td>Zapytania ofertowe z formularzy na stronach online (GA4)</td><td class="r">do ustalenia</td><td class="r">pomiar od startu</td></tr>
       </tbody>
     </table>
@@ -429,7 +531,7 @@ footer { color: var(--ink-3); font-size: 13px; padding-top: 24px; }
   <p><b>Kontekst sezonowy:</b> kliknięcia w kwartale były stabilne (lipiec 731, sierpień 642, wrzesień 678). Pierwsze efekty zmian tytułów zobaczysz po 2–4 tygodniach, efekty przebudowy treści po 2–3 miesiącach.</p>
 </section>
 
-<footer>Źródło danych: eksport Google Search Console „Performance on Search”, typ wyszukiwania: sieć, ostatnie 3 miesiące (5.07–4.10.2026). Zapytania „online” wyodrębnione regułą <code>onlin|zdaln|internet</code> z 1 000 najczęstszych zapytań.</footer>
+<footer>Źródło danych: eksport Google Search Console „Performance on Search”, typ wyszukiwania: sieć, ostatnie 3 miesiące (5.07–4.10.2026). Zapytania „online” wyodrębnione regułą <code>onlin|zdaln|internet</code> z 1 000 najczęstszych zapytań. Aktualizacja 12/2026: audyt Pozycjonusz „Diagnoza 360°” (dane Senuto, Ahrefs, Google) oraz crawl strony z 30.11 i 17.12.2026.</footer>
 </main>
 </div>
 
